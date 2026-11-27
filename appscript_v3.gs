@@ -62,7 +62,7 @@ function doPost(e) {
     const values = {
       'timestamp': new Date().toISOString(),
       'project':   text(data.project, 120),
-      'author':    v3 ? '' : text(data.author, 120),   // v3: el nombre no se guarda nunca
+      'author':    text(data.author, 120),   // desde el 27/11 el nombre se guarda si se escribe; se muestra tras revisarlo
       'language':  text(data.lang, 5) || 'es',
       'code':      text(data.code, 120),
       'summary':   text(data.summary, 300),
@@ -157,7 +157,7 @@ function buildGallery(sheet) {
     const show = String(r.publishextra) === 'yes' && isTrue(r.reviewed);
     const o = { id: r.id, date: isoDate(r.timestamp).slice(0, 7), worktype: r.worktype, group: r.group,
                 code: r.code, xy: xy(r) };
-    if (show) { o.title = r.project || ''; o.desc = r.summary || ''; o.url = safeUrl(r.url); }
+    if (show) { o.title = r.project || ''; o.desc = r.summary || ''; o.url = safeUrl(r.url); o.name = r.author || ''; }
     return o;
   });
   const phaseUse = {};

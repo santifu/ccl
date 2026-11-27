@@ -62,7 +62,7 @@ Una parte que no existe en el trabajo queda como **«no aplica» (–)**, que no
 ### El código
 
 ```
-CCL v3 · IA R2 I0 D1 C– P– O3 M0 F0 · EXP E1 L3 R3 B0 K1 J2
+AI: R2 I0 D1 C– P– O3 M0 F0 | EXP: E1 L3 R3 B0 K1 J2 – v3
 ```
 
 Van todos los valores, también los 0. «–» marca lo que no aplica. Las etiquetas v2.0 siguen siendo válidas como v2.0; sus escalas eran otras y no se comparan número a número con las v3.
@@ -70,8 +70,8 @@ Van todos los valores, también los 0. «–» marca lo que no aplica. Las etiqu
 ## Privacidad
 
 - Descargar la etiqueta no guarda nada.
-- Registrar la guarda y la muestra **anónima** en la galería. El título, la descripción y la web solo se muestran si la persona marca la casilla, y después de revisarlos.
-- El texto final no se publica nunca. El nombre no se guarda nunca.
+- Registrar la guarda y la muestra en la galería. Si la persona escribe título, descripción, web o su nombre, se guardan y se muestran después de revisarlos (columna **Reviewed**).
+- El texto final no se publica nunca.
 
 ## Archivos
 
@@ -99,7 +99,7 @@ ccl/
 1. En la hoja, abre **Extensiones › Apps Script** y pega `appscript_v3.gs`.
 2. **Implementar › Gestionar implementaciones**, edita la implementación actual y elige **Versión nueva**. Así la URL no cambia.
 3. Las columnas nuevas se añaden solas al final con la primera etiqueta v3. Las antiguas no se mueven.
-4. Para que el título y la descripción de una etiqueta se vean en la galería, marca su casilla **Reviewed** con una «x».
+4. Para que el título, la descripción, la web y el nombre de una etiqueta se vean en la galería, pon una «x» en su columna **Reviewed**.
 
 En local (localhost) la web **no envía nada** a la hoja: el registro solo aparece en la consola. Para probar contra una hoja de pruebas, copia `config.example.js` como `config.js` y pon la URL de ese Apps Script.
 
@@ -107,4 +107,4 @@ En local (localhost) la web **no envía nada** a la hoja: el registro solo apare
 
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Creado originalmente por [Santi Fuentemilla](https://github.com/santifu) en [Fab Lab Barcelona](https://fablabbcn.org/).
 
-Esta herramienta: `CCL v3 · IA R2 I1 D3 C4 P2 O2 M0 F0 · EXP E4 L3 R2 B0 K1 J3 · CCL-2026-90X2Y6`
+Esta herramienta: `AI: R2 I1 D3 C4 P2 O2 M0 F0 | EXP: E4 L3 R2 B0 K1 J3 – v3 · CCL-2026-90X2Y6`

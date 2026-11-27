@@ -30,7 +30,7 @@ function demoGallery() {
     const wt = keys[i % 4], na = wt === 'written' ? ['C', 'P'] : wt === 'digital' ? ['P'] : [];
     const ai = PHASES.map(p => p.code + (na.includes(p.code) ? '–' : lv())).join(' ');
     const hu = DIMS.map(d => d.code + lv()).join(' ');
-    const o = { id: 'CCL-2026-DEMO' + (i + 10), date: '2026-12', worktype: wt, group: i % 3 ? 'solo' : 'group', code: `CCL v3 · IA ${ai} · EXP ${hu}` };
+    const o = { id: 'CCL-2026-DEMO' + (i + 10), date: '2026-12', worktype: wt, group: i % 3 ? 'solo' : 'group', code: `AI: ${ai} | EXP: ${hu} – v3` };
     if (i === 1) { o.title = 'Ejemplo con título revisado'; o.desc = 'Solo aparece si la persona marcó la casilla y se revisó.'; o.url = 'https://example.org'; }
     return o;
   });
@@ -88,6 +88,7 @@ function galCard(l, i) {
   const meta = [typeName(l.worktype), groupName(l.group), monthName(l.date)].filter(Boolean).join(' · ');
   return `<article class="gal-item">
     ${l.title ? `<h3 class="gal-title">${esc(l.title)}</h3>` : ''}
+    ${l.name ? `<div class="gal-meta">${esc(l.name)}</div>` : ''}
     <div class="gal-meta">${esc(meta)}</div>
     ${l.desc ? `<p class="gal-desc">${esc(l.desc)}</p>` : ''}
     ${l.url ? `<p class="gal-desc"><a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.url.replace(/^https?:\/\//, ''))}</a></p>` : ''}

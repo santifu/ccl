@@ -10,7 +10,7 @@ function freshState() {
     hu: Object.fromEntries(DIMS.map(d => [d.code, 0])),
     finalText: '', idea: null,
     fromCode: false, codeRaw: '', codeErr: '', registered: false,
-    title: '', desc: '', web: '', name: '', consent: false,   // datos del proyecto (pantalla «Antes de terminar», 27/11)
+    title: '', desc: '', web: '', name: '',   // datos del proyecto (pantalla «Antes de terminar», 27/11)
     id: makeId()
   };
 }
@@ -154,7 +154,7 @@ function viewPaste() {
   <div class="kicker">${t('paste.kicker')}</div>
   <h2>${t('paste.h2')}</h2>
   <p class="hint">${t('paste.hint')}</p>
-  <textarea id="codeIn" style="min-height:90px" placeholder="CCL v3 · IA R2 I0 D1 C– P– O3 M0 F0 · EXP E1 L3 R3 B0 K1 J2" oninput="S.codeRaw=this.value">${esc(S.codeRaw || '')}</textarea>
+  <textarea id="codeIn" style="min-height:90px" placeholder="AI: R2 I0 D1 C– P– O3 M0 F0 | EXP: E1 L3 R3 B0 K1 J2 – v3" oninput="S.codeRaw=this.value">${esc(S.codeRaw || '')}</textarea>
   <p class="hint" id="codeErr" style="color:var(--orange)" ${S.codeErr ? '' : 'hidden'}>${esc(S.codeErr || '')}</p>
   <p class="hint">${t('paste.after')}</p>`;
 }
@@ -355,7 +355,6 @@ function viewResult() {
   </div></details>
 
   <h3>${t('res.reg')}</h3>
-  ${S.title || S.desc || S.web ? `<label class="consent"><input type="checkbox" id="fConsent" ${S.consent ? 'checked' : ''} onchange="S.consent=this.checked"> <span>${t('res.consent')}</span></label>` : ''}
   <div class="privacy">
     <p>${t('res.privacy')}</p>
     <p>${t('res.minors')}</p>
@@ -419,17 +418,19 @@ function downloadTxt() {
 
 // ── REGISTRAR (§9) ───────────────────────────────────────────────
 // Una sola vez por etiqueta. Lo que no aplica va vacío, nunca 0.
-// El nombre no se envía nunca. Título, descripción y web solo si se marca la casilla.
+// Título, descripción, web y nombre se guardan siempre que se rellenen, sin casilla:
+// si se escriben es que se quiere que se sepa (decidido el 27/11). Se muestran tras revisarlos.
 function registerPayload() {
-  const consent = !!S.consent;
+  const extra = !!(S.title.trim() || S.desc.trim() || S.web.trim() || S.name.trim());
   const p = {
     schema: SCHEMA, id: S.id, lang: CCL_LANG, code: codeStr(S),
     worktype: S.workType, group: S.group, source: S.fromCode ? 'code' : 'web',
     finaltext: S.finalText.trim().slice(0, FINAL_MAX),
-    publishextra: consent ? 'yes' : 'no',
-    project: consent ? S.title.trim().slice(0, 120) : '',
-    summary: consent ? S.desc.trim().slice(0, 300) : '',
-    url: consent ? S.web.trim().slice(0, 300) : ''
+    publishextra: extra ? 'yes' : 'no',
+    project: S.title.trim().slice(0, 120),
+    summary: S.desc.trim().slice(0, 300),
+    url: S.web.trim().slice(0, 300),
+    author: S.name.trim().slice(0, 120)
   };
   PHASES.forEach(ph => p[ph.code.toLowerCase()] = S.na[ph.code] ? '' : S.ai[ph.code]);
   DIMS.forEach(d => p[d.code === 'R' ? 'rh' : d.code.toLowerCase()] = S.hu[d.code]);
@@ -465,11 +466,11 @@ function downloadPng() {
   g.fillStyle = '#000'; g.font = `700 44px ${grot}`; g.fillText('CCL', 26, 80);
   g.font = `400 14px ${mono}`; g.fillText('v3', 28, 104);
   g.lineWidth = 1; g.beginPath(); g.moveTo(130, 26); g.lineTo(130, H - 26); g.stroke();
-  g.font = `400 13px ${mono}`; g.fillStyle = '#777'; g.fillText('IA', 152, 58); g.fillText('EXP', 152, 90);
+  g.font = `400 13px ${mono}`; g.fillStyle = '#777'; g.fillText('AI', 152, 58); g.fillText('EXP', 152, 90);
   g.font = `500 19px ${mono}`;
   g.fillStyle = css('--orange') || '#E8441A'; g.fillText(c.ai, 196, 59);
   g.fillStyle = css('--teal') || '#1D9E75';   g.fillText(c.hu, 196, 91);
-  g.font = `400 12px ${mono}`; g.fillStyle = '#777'; g.fillText(S.id + ' · santifu.github.io/ccl', 152, 122);
+  g.font = `400 12px ${mono}`; g.fillStyle = '#777'; g.fillText(S.id, 152, 122);
   cv.toBlob(b => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(b); a.download = `CCL_${S.id}.png`; a.click();

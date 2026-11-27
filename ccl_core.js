@@ -118,7 +118,8 @@ function codeParts(st) {
     hu: DIMS.map(d => d.code + st.hu[d.code]).join(' ')
   };
 }
-function codeStr(st) { const c = codeParts(st); return `CCL v3 · IA ${c.ai} · EXP ${c.hu}`; }
+// Formato como el de la v2 pero con todos los valores (decidido el 27/11): «AI: … | EXP: … – v3».
+function codeStr(st) { const c = codeParts(st); return `AI: ${c.ai} | EXP: ${c.hu} – v3`; }
 // El código se presenta como información (sin caja), con «Copiar» pegado si hay copyFn (27/11, hoja F).
 function badge(st, copyFn) {
   const c = codeParts(st);
@@ -126,7 +127,7 @@ function badge(st, copyFn) {
     <div class="lab">${copyFn ? t('code.yours') : ''}CCL v3 · ${st.id}</div>
     <div class="row">
       <div class="c">
-        <div><span class="k">IA</span><span style="color:var(--orange)">${c.ai}</span></div>
+        <div><span class="k">AI</span><span style="color:var(--orange)">${c.ai}</span></div>
         <div><span class="k">EXP</span><span style="color:var(--teal)">${c.hu}</span></div>
       </div>
       ${copyFn ? `<button class="btn ghost" onclick="${copyFn}">${t('code.copy')}</button>` : ''}
@@ -138,8 +139,10 @@ function badge(st, copyFn) {
 function parseCode(raw) {
   const src = (raw || '').replace(/CCL-\d{4}-[A-Z0-9]+/gi, '').replace(/[-‐-―−]/g, '–').replace(/\s+/g, ' ').trim();
   if (!src) return { err: t('parse.empty') };
-  if (/v2(\.\d)?\b/i.test(t) || /^AI:/i.test(t)) return { err: t('parse.v2') };
-  const m = src.match(/CCL v3\s*·?\s*IA\s+(.+?)\s*·?\s*EXP\s+(.+)$/i);
+  if (/v2(\.\d)?\b/i.test(src) || /\bHU:/i.test(src)) return { err: t('parse.v2') };   // las v2 llevan «HU:» y «– v2.0»
+  // Acepta «AI: … | EXP: … – v3» y los primeros formatos («CCL v3 · IA/AI … · EXP …»).
+  const body = src.replace(/^CCL v3\s*·?\s*/i, '').replace(/\s*–\s*v3\s*$/i, '');
+  const m = body.match(/^(?:AI|IA):?\s+(.+?)\s*[·|]?\s*EXP:?\s+(.+)$/i);
   if (!m) return { err: t('parse.bad') };
   const pairs = s => Object.fromEntries([...s.matchAll(/\b([A-Z])\s*([0-4]|–)/g)].map(x => [x[1], x[2]]));
   const a = pairs(m[1]), h = pairs(m[2]);
