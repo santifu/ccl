@@ -1,6 +1,7 @@
-// ── CCL config example ─────────────────────────────────────────
-// 1. Copy this file to config.js
-// 2. Paste your Google Apps Script Web App URL below
-// 3. config.js is in .gitignore — never commit it
+// ── CCL v3 · configuración local (opcional) ─────────────────────
+// Sirve solo para probar el registro en local contra una hoja de PRUEBAS.
+// 1. Copia este archivo como config.js (config.js no se sube: está en .gitignore).
+// 2. Pega la URL /exec de un Apps Script de pruebas, nunca la de la hoja real.
+// Sin config.js, en local no se envía nada: el registro solo se muestra en la consola.
 
-const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+const CCL_TEST_URL = '';
